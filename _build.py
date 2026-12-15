@@ -57,6 +57,7 @@ def head(title, desc, page):
                    for i, (h, t, d, im) in enumerate(mob))
     cur_img = next((im for h, _, _, im in mob if h == page), 'poster-film.jpg')
     on_dark = ' on-dark' if page in ('planners.html', 'index.html') else ''
+    home = ' home' if page == 'index.html' else ''
     return f'''<!DOCTYPE html>
 <html lang="__HL__">
 <head>
@@ -74,7 +75,7 @@ __ALT__
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<header class="hdr{on_dark}">
+<header class="hdr{on_dark}{home}">
   <div class="wrap">
     <nav class="l" aria-label="Principal">{links(NAV_L)}</nav>
     <a href="index.html" class="brand" aria-label="The Maedeup Studio, accueil">
@@ -157,18 +158,18 @@ index = head('The Maedeup Studio · Films & portraits de mariage cinématographi
         </video>
       </div>
       <h1 class="visually-logo"><img class="logo" src="assets/img/logo-cream.png" alt="The Maedeup Studio, Cinematic Moving Portraits" width="1103" height="608"></h1>
-      <div class="tag"><span class="rec">Rec</span><span>Séoul · Paris</span></div>
+      <div class="tag"><span class="rec">Rec</span></div>
     </div>
-    <div class="hero-side r rv d3">
-      <div class="meta">
-        <div><b>140+</b><span>Mariages filmés</span></div>
-        <div><b>16 mm</b><span>Esthétique argentique</span></div>
-        <div><b>2</b><span>Studios, 1 regard</span></div>
-      </div>
-      <p class="langs">On vous parle en <b>français</b>, <b lang="ko">한국어</b> &amp; <b>English</b></p>
-      <p class="sample">Studio fictif · chiffres et témoignages d'exemple</p>
-      <span class="scroll-cue">Défiler<i></i></span>
-    </div>
+  </div>
+  <span class="scroll-cue hero-cue">Défiler<i></i></span>
+</section>
+
+<section class="kpis" aria-label="Le studio en chiffres">
+  <div class="wrap">
+    <div class="rv"><b>140+</b><span>Mariages filmés</span></div>
+    <div class="rv d1"><b>16 mm</b><span>Esthétique argentique</span></div>
+    <div class="rv d2"><b>2</b><span>Studios, 1 regard</span></div>
+    <p class="sample rv d3">Studio fictif · chiffres et témoignages d'exemple</p>
   </div>
 </section>
 
